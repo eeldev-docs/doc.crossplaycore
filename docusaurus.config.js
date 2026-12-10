@@ -51,6 +51,9 @@ const config = {
             description: 'Release notes for CrossplayCore',
           },
         },
+        googleTagManager: {
+          containerId: 'GTM-5VVL7WPR',
+        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
