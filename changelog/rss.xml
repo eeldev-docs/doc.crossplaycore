@@ -4,10 +4,46 @@
         <title>CrossplayCore Changelog</title>
         <link>https://crossplaycore.eeldev.com/changelog</link>
         <description>Release notes for CrossplayCore</description>
-        <lastBuildDate>Thu, 26 Nov 2026 22:09:30 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[CrossplayCore 1.3.0]]></title>
+            <link>https://crossplaycore.eeldev.com/changelog/1-3-0</link>
+            <guid>https://crossplaycore.eeldev.com/changelog/1-3-0</guid>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[CHANGED]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">CHANGED<a href="https://crossplaycore.eeldev.com/changelog/1-3-0#changed" class="hash-link" aria-label="Direct link to CHANGED" title="Direct link to CHANGED" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Upgrading from 1.2.x</strong> — Review any Blueprint branches or C++ checks that depend on <code>ECrossplayResult</code>. Lobby operations now return more specific errors. Existing enum values keep their numeric IDs.</li>
+</ul>
+<table><thead><tr><th>Condition</th><th>Result in 1.3.0</th></tr></thead><tbody><tr><td>The player is already in a lobby</td><td><code>AlreadyInLobby</code> (previously <code>InvalidParameters</code>)</td></tr><tr><td>The player is not in a lobby</td><td><code>NotInLobby</code> (previously <code>NotFound</code>)</td></tr><tr><td>A lobby creation or join request is already running</td><td><code>OperationInProgress</code></td></tr><tr><td>The operation requires the lobby owner</td><td><code>NotOwner</code></td></tr><tr><td>No backend is available for login</td><td><code>BackendUnavailable</code></td></tr><tr><td>Login is lost while a request waits for sanctions</td><td><code>ConnectionLost</code></td></tr></tbody></table>
+<ul>
+<li class="">Friend lobby and leaderboard queries can return <code>PartialSuccess</code>. Their Blueprint nodes deliver available results through <strong>On Success</strong>. Check the result code and message to see what failed.</li>
+<li class="">With <strong>Stats Service</strong> set to <strong>Both</strong>, a write that succeeds on only one backend returns <code>PartialSuccess</code>. The message identifies which backend accepted the write. Retrying an additive write on both backends can count it twice.</li>
+<li class="">Steam leaderboard queries now process more than 100 players in batches. EOS user score queries now use the leaderboard's start and end times.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">ADDED<a href="https://crossplaycore.eeldev.com/changelog/1-3-0#added" class="hash-link" aria-label="Direct link to ADDED" title="Direct link to ADDED" translate="no">​</a></h2>
+<ul>
+<li class="">Added <strong>Cancel Quick Match</strong>, <strong>Is Quick Match Running</strong>, and <strong>On Matchmaking State Changed</strong>. You can cancel while waiting for sanctions, searching, joining, or creating a lobby. If a lobby request is already in flight, Quick Match waits for cleanup before reporting cancellation.</li>
+<li class="">Added matchmaking and friend session discovery to the Crossplay Online Subsystem through <code>StartMatchmaking</code>, <code>CancelMatchmaking</code>, and <code>FindFriendSession</code>.</li>
+<li class="">Added Blueprint nodes to find friends' lobbies, remove lobby attributes, and read leaderboard pages, specific players, or ranks around another player.</li>
+<li class="">Added Blueprint helpers to check lobby capacity, membership, ownership, attributes, and pending operations. <strong>Can Create Lobby</strong> and <strong>Can Start Quick Match</strong> let you check whether an action is available before enabling it in your UI.</li>
+<li class="">Added <strong>Get Crossplay Diagnostics</strong>, <strong>Get Last Disconnect Reason</strong>, <strong>Get Last Disconnect Message</strong>, and <strong>Has Crossplay Capability</strong> for troubleshooting backend availability, login, matchmaking, and voice.</li>
+<li class="">Added the <strong>Stat Names</strong> setting for queries that omit stat names. Steam requires a list of names to read. <strong>Reset Crossplay Stats</strong> can reset the local player's Steam stats in non-Shipping builds. EOS returns <code>NotSupported</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">FIXED<a href="https://crossplaycore.eeldev.com/changelog/1-3-0#fixed" class="hash-link" aria-label="Direct link to FIXED" title="Direct link to FIXED" translate="no">​</a></h2>
+<ul>
+<li class="">Fixed Quick Match continuing after cancellation from a matchmaking event or reporting success after the player left the lobby.</li>
+<li class="">Fixed late EOS lobby updates restoring a lobby the player had already left. Losing login now preserves the lobby ID in <strong>On Lobby Left</strong> so the Online Subsystem can clear the matching session.</li>
+<li class="">Fixed overlapping matchmaking cancellation and session destruction losing callbacks. If leaving the lobby fails, the Online Subsystem keeps the session and reports that cancellation failed.</li>
+<li class="">Fixed lobby requests made from <strong>On Login Status Changed</strong> starting before the initial sanctions check. Logging out now cancels requests waiting for that check.</li>
+<li class="">Fixed <code>FindSessionById</code> reporting nonexistent sessions as valid and canceled searches overwriting newer results when reusing the same search object.</li>
+<li class="">Session updates now remove stale advertised attributes and attempt to restore the previous attributes, capacity, and visibility if an update fails.</li>
+<li class="">Fixed Steam reporting success when it failed to write required lobby data, publish a match address, or remove it at the end of a match.</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[CrossplayCore 1.2.0]]></title>
             <link>https://crossplaycore.eeldev.com/changelog/1-2-0</link>
